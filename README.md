@@ -1,8 +1,8 @@
-# The Architecture of Trust: Building a Fully Self-Healing RAG System
+# Self-healing RAG: corrective RAG with HyDE, reranking and web fallback
 
-> **Moving beyond naive retrieval: A comprehensive guide to building agentic pipelines that fix bad queries, filter irrelevant data, and learn from their mistakes.**
+A Python implementation of a retrieval-augmented generation (RAG) pipeline that catches its own mistakes. It rewrites weak queries with HyDE and query decomposition, grades the retrieved documents, falls back to web search when they aren't good enough (corrective RAG, or CRAG), reranks with a cross-encoder, and reuses past successful answers as few-shot examples. Built with LangGraph, DSPy and OpenAI models.
 
-This repository contains a complete implementation of a self-healing RAG (Retrieval-Augmented Generation) system that combines multiple advanced techniques to create a robust, production-ready AI pipeline.
+The article behind this repo: [Building a fully self-healing RAG system](https://pub.towardsai.net/building-a-fully-self-healing-rag-system-ec21b2028809) (Towards AI).
 
 ## 🎯 System Overview
 
@@ -55,9 +55,8 @@ self_rag/
 ### 1. Installation
 
 ```bash
-# Clone or download the repository
-git clone <repository-url>
-cd self_rag
+git clone https://github.com/subrata-samanta/Self-Healing-RAG.git
+cd Self-Healing-RAG
 
 # Create virtual environment (recommended)
 python -m venv rag_env
@@ -96,10 +95,9 @@ python interactive_demo.py
 python self_healing_rag_demo.py
 ```
 
-**Jupyter Notebook:**
+**Quick Demo:**
 ```bash
-jupyter notebook
-# Open and run demo_notebook.ipynb
+python quick_demo.py
 ```
 
 ## 💡 Usage Examples
@@ -459,7 +457,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ### Getting Help
 
-- Check the [Issues](https://github.com/your-repo/issues) page
+- Check the [Issues](https://github.com/subrata-samanta/Self-Healing-RAG/issues) page
 - Review the troubleshooting section above  
 - Test with the interactive demo first
 - Verify API keys and internet connectivity
@@ -467,3 +465,9 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ---
 
 **Built with ❤️ for the AI community. Star ⭐ this repo if it helps you build better RAG systems!**
+
+## Related projects
+
+- [RL-Self-Improving-RAG](https://github.com/subrata-samanta/RL-Self-Improving-RAG): RAG with a document ranker trained by policy gradients
+- [Adaptive-RAG](https://github.com/subrata-samanta/Adaptive-RAG): LangGraph agent that routes each question to a vector store or web search
+- [Hybrid-Graph-RAG-Financial-Analyser](https://github.com/subrata-samanta/Hybrid-Graph-RAG-Financial-Analyser): Neo4j knowledge graph plus vector search over an annual report
